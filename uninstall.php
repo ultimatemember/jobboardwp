@@ -73,17 +73,10 @@ if ( JB()->options()->get( 'uninstall-delete-settings' ) ) {
 	}
 
 	// remove uploads
-	/** @var $wp_filesystem \WP_Filesystem_Base */
-	global $wp_filesystem;
+	$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
 
-	if ( ! is_a( $wp_filesystem, 'WP_Filesystem_Base' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-
-		$credentials = request_filesystem_credentials( site_url() );
-		\WP_Filesystem( $credentials );
-	}
 	$jb_dir = JB()->common()->filesystem()->get_upload_dir( 'jobboardwp' );
-	$wp_filesystem->delete( $jb_dir, true );
+	$filesystem->delete( $jb_dir, true );
 
 	// remove plugin system options
 	delete_option( 'jb_last_version_upgrade' );

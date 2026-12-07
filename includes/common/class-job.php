@@ -1,9 +1,7 @@
 <?php
 namespace jb\common;
 
-use WP_Filesystem_Base;
 use WP_Post;
-use function WP_Filesystem;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -1114,17 +1112,10 @@ if ( ! class_exists( 'jb\common\Job' ) ) {
 
 			$dir = JB()->theme_templates;
 
-			global $wp_filesystem;
-
-			if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
-				require_once ABSPATH . 'wp-admin/includes/file.php';
-
-				$credentials = request_filesystem_credentials( site_url() );
-				WP_Filesystem( $credentials );
-			}
+			$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
 
 			$templates = array();
-			if ( $wp_filesystem->is_dir( $dir ) ) {
+			if ( $filesystem->is_dir( $dir ) ) {
 				$handle = @opendir( $dir );
 				// phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition -- reading folder's content here
 				while ( false !== ( $filename = readdir( $handle ) ) ) {
@@ -1139,7 +1130,7 @@ if ( ! class_exists( 'jb\common\Job' ) ) {
 
 					$clean_filename = $this->get_template_name( $filename );
 
-					$source  = $wp_filesystem->get_contents( wp_normalize_path( $dir . DIRECTORY_SEPARATOR . $filename ) );
+					$source  = $filesystem->get_contents( wp_normalize_path( $dir . DIRECTORY_SEPARATOR . $filename ) );
 					$tokens  = @\token_get_all( $source );
 					$comment = array(
 						T_COMMENT, // All comments since PHP5

@@ -2,9 +2,7 @@
 namespace jb\frontend;
 
 use WP_Block_Template;
-use WP_Filesystem_Base;
 use WP_Post;
-use function WP_Filesystem;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -423,16 +421,9 @@ if ( ! class_exists( 'jb\frontend\Templates' ) ) {
 		public function jb_change_single_job_block_templates( $query_result ) {
 			$theme = wp_get_theme();
 
-			global $wp_filesystem;
+			$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
 
-			if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
-				require_once ABSPATH . 'wp-admin/includes/file.php';
-
-				$credentials = request_filesystem_credentials( site_url() );
-				WP_Filesystem( $credentials );
-			}
-
-			$template_contents = $wp_filesystem->get_contents( wp_normalize_path( JB_PATH . 'templates/block-templates/single.html' ) );
+			$template_contents = $filesystem->get_contents( wp_normalize_path( JB_PATH . 'templates/block-templates/single.html' ) );
 			$template_contents = str_replace(
 				array(
 					'~theme~',
