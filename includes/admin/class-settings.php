@@ -1,7 +1,6 @@
 <?php
 namespace jb\admin;
 
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
