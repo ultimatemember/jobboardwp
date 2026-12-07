@@ -2,8 +2,6 @@
 namespace jb\frontend;
 
 use WP_Error;
-use WP_Filesystem_Base;
-use function WP_Filesystem;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -463,8 +461,6 @@ if ( ! class_exists( 'jb\frontend\Actions_Listener' ) ) {
 		 * @since 1.0
 		 */
 		public function actions_listener() {
-			global $wp_filesystem;
-
 			if ( ! empty( $_POST['jb-action'] ) ) {
 				// phpcs:ignore WordPress.Security.NonceVerification -- there is nonce verification for each case below
 				switch ( sanitize_key( $_POST['jb-action'] ) ) {
@@ -677,12 +673,7 @@ if ( ! class_exists( 'jb\frontend\Actions_Listener' ) ) {
 								// invalid salt for company logo, it's for the security enhancements
 								$posting_form->add_error( 'company_logo', __( 'Something wrong with image, please re-upload', 'jobboardwp' ) );
 							} else {
-								if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
-									require_once ABSPATH . 'wp-admin/includes/file.php';
-
-									$credentials = request_filesystem_credentials( site_url() );
-									WP_Filesystem( $credentials );
-								}
+								$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
 
 								$company_logo_temp = sanitize_file_name( wp_unslash( $_POST['company_logo'] ) );
 
@@ -712,7 +703,7 @@ if ( ! class_exists( 'jb\frontend\Actions_Listener' ) ) {
 
 								if ( ! $is_edited ) {
 									// change Company data for the employer only in case if the posting new job, not while editing existed job
-									if ( file_exists( $oldname ) && $wp_filesystem->move( $oldname, $newname, true ) ) {
+									if ( file_exists( $oldname ) && $filesystem->move( $oldname, $newname, true ) ) {
 										$company_logo   = trailingslashit( $logos_url ) . $user_id . '.' . $type['ext'];
 										$set_attachment = true;
 									}
@@ -1373,12 +1364,7 @@ if ( ! class_exists( 'jb\frontend\Actions_Listener' ) ) {
 								// invalid salt for company logo, it's for the security enhancements
 								$posting_form->add_error( 'company_logo', __( 'Something wrong with image, please re-upload', 'jobboardwp' ) );
 							} else {
-								if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
-									require_once ABSPATH . 'wp-admin/includes/file.php';
-
-									$credentials = request_filesystem_credentials( site_url() );
-									WP_Filesystem( $credentials );
-								}
+								$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
 
 								$company_logo_temp = sanitize_file_name( wp_unslash( $_POST['company_logo'] ) );
 
@@ -1406,7 +1392,7 @@ if ( ! class_exists( 'jb\frontend\Actions_Listener' ) ) {
 								$newname = wp_normalize_path( $logos_dir . DIRECTORY_SEPARATOR . $user_id . '.' . $type['ext'] );
 								$oldname = wp_normalize_path( JB()->common()->filesystem()->temp_upload_dir . DIRECTORY_SEPARATOR . $company_logo_temp );
 
-								if ( file_exists( $oldname ) && $wp_filesystem->move( $oldname, $newname, true ) ) {
+								if ( file_exists( $oldname ) && $filesystem->move( $oldname, $newname, true ) ) {
 									$company_logo = trailingslashit( $logos_url ) . $user_id . '.' . $type['ext'];
 								}
 							}

@@ -1,8 +1,6 @@
 <?php
 namespace jb\admin;
 
-use WP_Filesystem_Base;
-use function WP_Filesystem;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -1268,13 +1266,9 @@ if ( ! class_exists( 'jb\admin\Settings' ) ) {
 		/**
 		 * @param $settings
 		 *
-		 * @global WP_Filesystem_Base $wp_filesystem Subclass
-		 *
 		 * @return mixed
 		 */
 		public function save_email_templates( $settings ) {
-			global $wp_filesystem;
-
 			if ( empty( $settings['jb_email_template'] ) ) {
 				return $settings;
 			}
@@ -1335,12 +1329,7 @@ if ( ! class_exists( 'jb\admin\Settings' ) ) {
 				$template_exists = JB()->locate_template_custom_path( $template_locations, $custom_path );
 			}
 
-			if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
-				require_once ABSPATH . 'wp-admin/includes/file.php';
-
-				$credentials = request_filesystem_credentials( self_admin_url() );
-				WP_Filesystem( $credentials );
-			}
+			$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
 
 			if ( empty( $template_exists ) ) {
 				if ( false === $custom_path || ! is_dir( $custom_path ) ) {
@@ -1356,12 +1345,12 @@ if ( ! class_exists( 'jb\admin\Settings' ) ) {
 					$dirname = dirname( $template_exists );
 
 					if ( wp_mkdir_p( $dirname ) ) {
-						$wp_filesystem->copy( $default_template_path, $template_exists );
+						$filesystem->copy( $default_template_path, $template_exists );
 					}
 				}
 			}
 
-			$result = $wp_filesystem->put_contents( $template_exists, $content );
+			$result = $filesystem->put_contents( $template_exists, $content );
 
 			if ( false !== $result ) {
 				unset( $settings['jb_email_template'], $settings[ $template ] );
