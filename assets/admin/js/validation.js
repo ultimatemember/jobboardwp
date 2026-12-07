@@ -44,7 +44,7 @@
 				return resolve( 'Validation ignored (draft).' );
 			}
 
-			var formdata = $('form.metabox-location-normal').serializeArray();
+			var formdata = $('[name^="jb-job-meta["]').serializeArray();
 			var data = {};
 			$(formdata).each(function(index, obj){
 				var name = obj.name.substring(
@@ -123,7 +123,7 @@
 	$( document.body ).on( 'keyup', '.jb-forms-line .jb-forms-field', jb_send_validation_request( function () {
 		if ( locked ) {
 
-			var formdata = $('form.metabox-location-normal').serializeArray();
+			var formdata = $('[name^="jb-job-meta["]').serializeArray();
 			var data = {};
 			$(formdata).each(function(index, obj){
 				var name = obj.name.substring(
