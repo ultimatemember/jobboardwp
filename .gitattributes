@@ -1,3 +1,6 @@
+# Normalize line endings: LF for all text files (WordPress Coding Standards).
+* text=auto eol=lf
+
 # Enforce LF line endings for source files (overrides core.autocrlf)
 *.php text eol=lf
 *.js text eol=lf
