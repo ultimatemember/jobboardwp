@@ -25,9 +25,7 @@ if ( ! class_exists( 'jb\common\Blocks' ) ) {
 		}
 
 		public function block_editor_render() {
-			if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
-				wp_register_block_metadata_collection( JB_PATH . 'includes/blocks', JB_PATH . 'includes/blocks/blocks-manifest.php' );
-			}
+			wp_register_block_metadata_collection( JB_PATH . 'includes/blocks', JB_PATH . 'includes/blocks/blocks-manifest.php' );
 
 			$blocks = array(
 				'jb-block/jb-job-post'             => array(

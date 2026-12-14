@@ -176,7 +176,7 @@ if ( ! class_exists( 'jb\frontend\Templates' ) ) {
 
 			if ( 'jb-job' === $post->post_type ) {
 				// check if block theme and change templale
-				if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+				if ( wp_is_block_theme() ) {
 					add_filter( 'get_block_templates', array( $this, 'jb_change_single_job_block_templates' ), 10, 1 );
 				}
 				add_filter( 'twentytwenty_disallowed_post_types_for_meta_output', array( &$this, 'add_cpt_meta' ), 10, 1 );
@@ -198,7 +198,7 @@ if ( ! class_exists( 'jb\frontend\Templates' ) ) {
 		 * @since 1.0
 		 */
 		public function cpt_archive_template( $template, $type ) {
-			if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+			if ( wp_is_block_theme() ) {
 				if ( isset( get_queried_object()->taxonomy ) && ( 'jb-job-type' === get_queried_object()->taxonomy || 'jb-job-category' === get_queried_object()->taxonomy ) ) {
 					if ( 'archive' === $type && 'default' === JB()->options()->get( 'job-archive-template' ) ) {
 						add_filter( 'render_block_data', array( $this, 'jb_change_archive_template' ), 10, 2 );
@@ -345,7 +345,7 @@ if ( ! class_exists( 'jb\frontend\Templates' ) ) {
 
 				$template_setting = JB()->options()->get( 'job-template' );
 				if ( 'default' === $template_setting ) {
-					if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+					if ( wp_is_block_theme() ) {
 						// add scripts and styles, but later because wp_loaded is earlier
 						add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_single_job' ), 9999 );
 

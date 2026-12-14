@@ -4,7 +4,7 @@ Plugin URI: https://wordpress.org/plugins/jobboardwp/
 Contributors: ultimatemember, nsinelnikov
 Tags: job, job board, job portal, job listing, job manager
 Requires PHP: 7.2
-Requires at least: 5.5
+Requires at least: 6.9
 Tested up to: 7.2
 Stable tag: 1.3.8
 License: GPLv3
@@ -104,6 +104,11 @@ Yes! JobBoardWP is WordPress Multisite compatible.
 10. Screenshot 10
 
 == Changelog ==
+
+= 1.4.0: TBD =
+
+* Updated: Minimum required WordPress version is 6.9.
+* Tweak: Removed backward compatibility code for WordPress versions lower than 6.9.
 
 = 1.3.8: December 14, 2026 =
 
@@ -425,6 +430,9 @@ Yes! JobBoardWP is WordPress Multisite compatible.
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Minimum required WordPress version is 6.9.
 
 = 1.3.8 =
 This version fixes a security related bug. Upgrade immediately. Minimum required PHP version is 7.2.
