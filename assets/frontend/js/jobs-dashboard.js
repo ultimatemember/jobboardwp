@@ -27,12 +27,12 @@ wp.JB.jobs_dashboard = {
 
 			var new_data = {};
 
-			if ( jQuery.isArray( value ) ) {
+			if ( Array.isArray( value ) ) {
 				jQuery.each( value, function( i ) {
 					value[ i ] = encodeURIComponent( value[ i ] );
 				});
 				value = value.join( '||' );
-			} else if ( ! jQuery.isNumeric( value ) ) {
+			} else if ( ! ( ( typeof value === 'number' || typeof value === 'string' ) && '' !== value && ! isNaN( value - parseFloat( value ) ) ) ) {
 				value = value.split( '||' );
 				jQuery.each( value, function( i ) {
 					value[ i ] = encodeURIComponent( value[ i ] );
