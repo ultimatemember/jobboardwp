@@ -3,6 +3,7 @@
 
 	<description>Best practices Ultimate Member Coding Standards</description>
 	<config name="testVersion" value="7.2-"/>
+	<config name="minimum_wp_version" value="6.9"/>
 
 	<arg value="ps"/>
 	<arg name="colors"/>

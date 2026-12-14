@@ -65,12 +65,7 @@ if ( ! class_exists( 'jb\common\Enqueue' ) ) {
 
 			add_filter( 'jb_frontend_common_styles_deps', array( &$this, 'extends_styles' ), 10, 1 );
 
-			global $wp_version;
-			if ( version_compare( $wp_version, '5.8', '>=' ) ) {
-				add_filter( 'block_categories_all', array( &$this, 'blocks_category' ), 10, 1 );
-			} else {
-				add_filter( 'block_categories', array( &$this, 'blocks_category' ), 10, 1 );
-			}
+			add_filter( 'block_categories_all', array( &$this, 'blocks_category' ), 10, 1 );
 
 			$this->css_url['admin']   = JB_URL . 'assets/admin/css/';
 			$this->js_url['admin']    = JB_URL . 'assets/admin/js/';
