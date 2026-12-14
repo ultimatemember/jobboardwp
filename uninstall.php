@@ -73,7 +73,7 @@ if ( JB()->options()->get( 'uninstall-delete-settings' ) ) {
 	}
 
 	// remove uploads
-	$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
+	$filesystem = \jb\common\Filesystem::get_wp_filesystem();
 
 	$jb_dir = JB()->common()->filesystem()->get_upload_dir( 'jobboardwp' );
 	$filesystem->delete( $jb_dir, true );

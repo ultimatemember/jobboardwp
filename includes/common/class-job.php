@@ -1112,7 +1112,7 @@ if ( ! class_exists( 'jb\common\Job' ) ) {
 
 			$dir = JB()->theme_templates;
 
-			$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
+			$filesystem = \jb\common\Filesystem::get_wp_filesystem();
 
 			$templates = array();
 			if ( $filesystem->is_dir( $dir ) ) {

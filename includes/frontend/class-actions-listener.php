@@ -673,7 +673,7 @@ if ( ! class_exists( 'jb\frontend\Actions_Listener' ) ) {
 								// invalid salt for company logo, it's for the security enhancements
 								$posting_form->add_error( 'company_logo', __( 'Something wrong with image, please re-upload', 'jobboardwp' ) );
 							} else {
-								$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
+								$filesystem = \jb\common\Filesystem::get_wp_filesystem();
 
 								$company_logo_temp = sanitize_file_name( wp_unslash( $_POST['company_logo'] ) );
 
@@ -1364,7 +1364,7 @@ if ( ! class_exists( 'jb\frontend\Actions_Listener' ) ) {
 								// invalid salt for company logo, it's for the security enhancements
 								$posting_form->add_error( 'company_logo', __( 'Something wrong with image, please re-upload', 'jobboardwp' ) );
 							} else {
-								$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
+								$filesystem = \jb\common\Filesystem::get_wp_filesystem();
 
 								$company_logo_temp = sanitize_file_name( wp_unslash( $_POST['company_logo'] ) );
 

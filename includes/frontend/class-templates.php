@@ -421,7 +421,7 @@ if ( ! class_exists( 'jb\frontend\Templates' ) ) {
 		public function jb_change_single_job_block_templates( $query_result ) {
 			$theme = wp_get_theme();
 
-			$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
+			$filesystem = \jb\common\Filesystem::get_wp_filesystem();
 
 			$template_contents = $filesystem->get_contents( wp_normalize_path( JB_PATH . 'templates/block-templates/single.html' ) );
 			$template_contents = str_replace(

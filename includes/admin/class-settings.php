@@ -1328,7 +1328,7 @@ if ( ! class_exists( 'jb\admin\Settings' ) ) {
 				$template_exists = JB()->locate_template_custom_path( $template_locations, $custom_path );
 			}
 
-			$filesystem = JB()->common()->filesystem()::get_wp_filesystem();
+			$filesystem = \jb\common\Filesystem::get_wp_filesystem();
 
 			if ( empty( $template_exists ) ) {
 				if ( false === $custom_path || ! is_dir( $custom_path ) ) {
