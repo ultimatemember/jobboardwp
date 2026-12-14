@@ -3,7 +3,7 @@ Author URI: https://jobboardwp.com/
 Plugin URI: https://wordpress.org/plugins/jobboardwp/
 Contributors: ultimatemember, nsinelnikov
 Tags: job, job board, job portal, job listing, job manager
-Requires PHP: 5.6
+Requires PHP: 7.2
 Requires at least: 5.5
 Tested up to: 7.2
 Stable tag: 1.3.8
@@ -107,6 +107,7 @@ Yes! JobBoardWP is WordPress Multisite compatible.
 
 = 1.3.8: December 14, 2026 =
 
+* Updated: Minimum required PHP version is 7.2.
 * Fixed: CVE-2026-132617 security issue. Changed the way on how to modify SQL query for searching by the `company_name` postmeta.
 * Fixed: Filesystem operations. The `WP_Filesystem_Direct` class is always used for the local files (uploads, templates) to avoid the FTP credentials prompt and fatal errors on hosts where the filesystem method isn't "direct".
 * Fixed: Job data validation in wp-admin when the custom admin layout is used (JS `serializeArray`).
@@ -426,7 +427,7 @@ Yes! JobBoardWP is WordPress Multisite compatible.
 == Upgrade Notice ==
 
 = 1.3.8 =
-This version fixes a security related bug. Upgrade immediately.
+This version fixes a security related bug. Upgrade immediately. Minimum required PHP version is 7.2.
 
 = 1.3.7 =
 This version fixes a security related bug. Upgrade immediately.
