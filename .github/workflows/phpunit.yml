@@ -1,0 +1,57 @@
+name: PHPUnit
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phpunit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }} / WP ${{ matrix.wp }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Lowest PHP that runs PHPUnit 9.6 (the plugin itself supports PHP 7.2).
+          - php: '7.4'
+            wp: 'latest'
+          # Newest PHP.
+          - php: '8.4'
+            wp: 'latest'
+
+    env:
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin WordPress version
+        if: matrix.wp != 'latest'
+        run: echo "WP_ENV_CORE=WordPress/WordPress#${{ matrix.wp }}" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install wp-env
+        run: npm install -g @wordpress/env@^12.2.0
+
+      - name: Start test environment
+        run: npm run test:env:start
+
+      - name: Install PHPUnit inside the container
+        run: npm run test:php:install
+
+      - name: Run PHPUnit
+        run: npm run test:php
