@@ -17,6 +17,9 @@
 /.gitattributes
 /.gitignore
 /.phpunit.result.cache
+/.wp-env.tests.json
+/phpunit.xml.dist
+/CLAUDE.md
 /composer.json
 /gulpfile.js
 /hookdoc-conf.json
