@@ -16,6 +16,7 @@
 /.editorconfig
 /.gitattributes
 /.gitignore
+/.phpunit.result.cache
 /composer.json
 /gulpfile.js
 /hookdoc-conf.json
