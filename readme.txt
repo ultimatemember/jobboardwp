@@ -105,7 +105,7 @@ Yes! JobBoardWP is WordPress Multisite compatible.
 
 == Changelog ==
 
-= 1.3.8: December 14, 2026 =
+= 1.3.8: December 23, 2026 =
 
 * Updated: Minimum required PHP version is 7.2.
 * Fixed: CVE-2026-132617 security issue. Changed the way on how to modify SQL query for searching by the `company_name` postmeta.
